@@ -38,5 +38,7 @@ RUN pnpm run build
 # Etapa 2: servidor Nginx
 FROM nginx:alpine AS runner
 COPY --from=builder /app/dist /usr/share/nginx/html
+COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+RUN nginx -t
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]

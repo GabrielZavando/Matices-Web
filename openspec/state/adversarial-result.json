@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "change": "restructure-page-content",
-  "ticket_id": "TICKET-007",
+  "change": "nginx-custom-404-coolify",
+  "ticket_id": "nginx-custom-404-coolify",
   "verdict": "SHIP",
-  "confidence": 0.82,
-  "timestamp": "2026-11-09T02:13:17Z",
+  "confidence": 0.9,
+  "timestamp": "2026-11-28T13:03:16Z",
   "findings": {
-    "total": 9,
+    "total": 0,
     "critical": 0,
-    "warnings": 3,
-    "info": 6,
-    "discarded": 3
+    "warnings": 0,
+    "info": 0,
+    "discarded": 0
   }
 }

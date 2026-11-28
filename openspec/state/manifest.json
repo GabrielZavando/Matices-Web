@@ -166,6 +166,25 @@
         "timestamp": "2026-11-09T02:13:17Z",
         "source": "openspec/state/adversarial-result.json"
       }
+    },
+    {
+      "change_name": "nginx-custom-404-coolify",
+      "ticket_id": "COOLIFY-404-NGINX",
+      "archived_at": "2026-11-28T13:51:16Z",
+      "specs_applied": [
+        "deployment-config",
+        "error-page-404"
+      ],
+      "verification": {
+        "status": "PASS",
+        "timestamp": "2026-11-09T02:46:17Z",
+        "source": "openspec/state/verify-results.json"
+      },
+      "adversarial": {
+        "verdict": "SHIP",
+        "timestamp": "2026-11-28T13:03:16Z",
+        "source": "openspec/state/adversarial-result.json"
+      }
     }
   ]
 }

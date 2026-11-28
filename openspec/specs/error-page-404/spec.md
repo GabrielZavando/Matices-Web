@@ -62,7 +62,7 @@ La página MUST incluir efectos decorativos sutiles adaptados al diseño:
 ### Requirement: SEO Metadata
 La página MUST incluir metadata SEO correcta:
 - Title: "Página No Encontrada | Matices Consultoría Integral"
-- Description: "La página que buscas no está disponible o ha sido movida. Matices Consultoría Integral - estrategia y desarrollo B2B en reclutamiento, selección y evaluación psicológica."
+- Description: "La página que buscas no está disponible o ha sido movida. Pero no te preocupes, estamos aquí para guiarte de vuelta hacia el crecimiento y el bienestar organizacional."
 - Canonical URL: Debe apuntar a la propia URL de la página 404
 
 #### Scenario: Metadata SEO presente

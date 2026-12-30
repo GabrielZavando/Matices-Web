@@ -1,27 +1,35 @@
 # testing-page-structure Specification
 
 ## Purpose
-TBD - created by archiving change restructure-page-content. Update Purpose after archive.
+Defines the structure of the `/testing` page after the content restructure: the Scouthem showcase opens `<main>` and exposes the `#scouthem` anchor, the former Rigor Técnico hero is removed, the page keeps a single visually hidden `h1`, and the site keeps exactly one SCOUTHEM CTA.
 ## Requirements
 ### Requirement: Scouthem showcase section opens the testing page
+
 The testing page (`src/pages/testing.astro`) MUST render the Scouthem showcase
-section (`<ScouthemShowcase />`) as the FIRST `<section>` child of `<main>`,
-before the "Psicometría Científica de Vanguardia Potenciada por Inteligencia
-Artificial" section, and the relative order of the remaining testing sections
-MUST be preserved. The root `<section>` of the showcase MUST declare
-`id="scouthem"`, so that the internal link `/testing#scouthem` rendered by the
-`/talento` page resolves to an existing target. The home page
-(`src/pages/index.astro`) MUST NOT render that section nor any link labelled
-"Conoce la plataforma SCOUTHEM": the site keeps exactly one SCOUTHEM CTA,
-inside the Scouthem showcase of `/testing`, pointing to
-`https://scouthem.com/es/pagina-de-inicio/` with `target="_blank"` and
-`rel="noopener"`.
+(`<ScouthemShowcase />`) as the FIRST `<section>` child of `<main>`, before the
+"Psicometría Científica de Vanguardia Potenciada por Inteligencia Artificial"
+section, preserving the relative order of remaining sections. The showcase root
+`<section>` MUST declare `id="scouthem"` so `/testing#scouthem` resolves.
 
 #### Scenario: the showcase is the first section of the testing page
 - **Given** the built testing page `/testing`
 - **When** the `<section>` elements inside `<main>` are inspected in document order
 - **Then** the first one is the Scouthem showcase (badge "PLATAFORMA DE RECLUTAMIENTO Y SELECCIÓN" and headline "Revoluciona tu Selección de Talento")
 - **And** the next one is the "Psicometría Científica de Vanguardia Potenciada por Inteligencia Artificial" section
+
+#### Scenario: the showcase exposes the scouthem anchor
+- **Given** the built testing page `/testing`
+- **When** the root `<section>` of the Scouthem showcase is inspected
+- **Then** it declares `id="scouthem"`
+- **And** the `/testing#scouthem` link of the `/talento` page points to that target
+
+### Requirement: Single SCOUTHEM CTA lives on the testing showcase
+
+The home page (`src/pages/index.astro`) MUST NOT render the showcase nor any
+link labelled "Conoce la plataforma SCOUTHEM". The site MUST keep exactly one
+SCOUTHEM CTA, inside the Scouthem showcase of `/testing`, pointing to
+`https://scouthem.com/es/pagina-de-inicio/` with `target="_blank"` and
+`rel="noopener"`.
 
 #### Scenario: the home page no longer renders the showcase
 - **Given** the built home page `/`
@@ -34,12 +42,6 @@ inside the Scouthem showcase of `/testing`, pointing to
 - **When** links labelled "Conoce la plataforma SCOUTHEM" are counted
 - **Then** there is exactly one across both pages, inside the Scouthem showcase of `/testing`
 - **And** it points to `https://scouthem.com/es/pagina-de-inicio/` with `target="_blank"` and `rel` including `noopener`
-
-#### Scenario: the showcase exposes the scouthem anchor
-- **Given** the built testing page `/testing`
-- **When** the root `<section>` of the Scouthem showcase is inspected
-- **Then** it declares `id="scouthem"`
-- **And** the `/testing#scouthem` link of the `/talento` page points to that target
 
 ### Requirement: The Rigor Técnico hero section is removed from the testing page
 The testing page MUST NOT render the former opening hero block: the badge

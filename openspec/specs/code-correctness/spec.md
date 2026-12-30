@@ -1,7 +1,7 @@
 # code-correctness Specification
 
 ## Purpose
-TBD - created by archiving change fix-minor-bugs. Update Purpose after archive.
+Captures basic source hygiene rules for the repository — valid HTML markup, a real package name instead of scaffolding placeholders, canonical Astro types in tests, and no dead duplicate assets — so obvious correctness defects stay out of the codebase.
 ## Requirements
 ### Requirement: Source Correctness Hygiene
 The codebase MUST NOT contain HTML void-element misuse, unreplaced placeholders,

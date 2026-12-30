@@ -1,22 +1,15 @@
 # build-config Specification
 
 ## Purpose
-TBD - created by archiving change upgrade-astro-7. Update Purpose after archive.
+Governs how the Astro build configuration is maintained across major framework upgrades: migration guides must be reviewed against the actual config surface, dropped options must be recorded, and the rendered site plus the `astro:assets` image pipeline must survive the upgrade intact.
 ## Requirements
 ### Requirement: Major framework upgrades must be verified against the official migration guide
 
-The breaking changes section of the **official** migration guide MUST be read and
-contrasted against the project's actual configuration surface before upgrading a
-major version of the build framework. The upgrade MUST NOT be applied blind.
-
-The contrast MUST cover, for this project: `devToolbar`, `prefetch`, the Vite
-plugin array, the `integrations` array, and the framework's own asset/image
-pipeline. Options that the guide marks as deprecated or removed MUST be migrated
-to their documented replacement.
-
-The guide's own recommendation of an automated upgrade tool MUST be used when it
-exists, so that the framework and its official integrations are upgraded
-together rather than diverging.
+Before upgrading a major version of the build framework, the breaking changes
+section of the **official** migration guide MUST be read and contrasted against
+the project's configuration surface: `devToolbar`, `prefetch`, the Vite plugin
+array, the `integrations` array, and the asset/image pipeline. The upgrade MUST
+NOT be applied blind.
 
 #### Scenario: Migration guide is read before the upgrade
 - **Given** a major version of the build framework is available
@@ -24,6 +17,13 @@ together rather than diverging.
 - **Then** the breaking changes section of the official migration guide is read
 - **And** its entries are contrasted against `astro.config.mjs` and the source
   tree before any dependency is changed
+
+### Requirement: Deprecated options and automated upgrade tools
+
+Options the guide marks deprecated or removed MUST be migrated to their
+documented replacement. When the guide recommends an automated upgrade tool, it
+MUST be used so the framework and its official integrations upgrade together
+rather than diverging.
 
 #### Scenario: Removed option is migrated to its replacement
 - **Given** the migration guide marks a configuration option used by the project
@@ -68,17 +68,11 @@ demands.
 
 ### Requirement: Upgrades must not degrade the rendered site
 
-A framework major upgrade MUST leave the site's observable behaviour intact.
-The build, the type check, and the test suite are the acceptance surface: all
-three MUST pass after the upgrade.
-
-Framework features that the site relies on — in this project the
-`astro:assets` image pipeline used by 40+ `<Image>` instances across 7 pages
-and 3 components — MUST continue to render, and MUST NOT silently degrade to a
-raw `<img>` tag or a different rendering strategy.
-
-The project's declared engine requirements MUST satisfy the framework's
-requirements after the upgrade.
+A framework major upgrade MUST leave the site's observable behaviour intact:
+build, type check and test suite MUST all pass after the upgrade. Framework
+features the site relies on — the `astro:assets` image pipeline used by 40+
+`<Image>` instances across 7 pages and 3 components — MUST keep rendering and
+MUST NOT degrade to a raw `<img>` tag.
 
 #### Scenario: Site renders identically after a major upgrade
 - **Given** a major framework upgrade
@@ -95,9 +89,13 @@ requirements after the upgrade.
 - **And** no instance degrades to a raw `<img>` tag
 - **And** the built output contains the optimized images
 
+### Requirement: Engine requirements must be satisfied after upgrades
+
+The project's declared engine requirement (`engines.node`) MUST satisfy the
+framework's engine requirement after the upgrade.
+
 #### Scenario: Engine requirements are satisfied
 - **Given** the framework declares a minimum Node version
 - **And** the project declares `engines.node`
 - **When** the upgrade is applied
 - **Then** the project's declared engine satisfies the framework's requirement
-

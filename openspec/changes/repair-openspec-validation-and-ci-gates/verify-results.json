@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "change": "repair-openspec-validation-and-ci-gates",
+  "ticket_id": "AUDIT-REMEDIATION-001",
+  "status": "PASS",
+  "evidence_mode": "executable",
+  "timestamp": "2026-12-30T15:36:48Z",
+  "tasks": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "untested": 0
+  },
+  "scenarios": [
+    {
+      "id": "SC-001",
+      "test": "src/lib/openspecSpecsStrict.spec.ts > [SC-001] the strict validation corpus has zero blocking violations",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-002",
+      "test": "src/lib/openspecSpecsStrict.spec.ts > [SC-002] every capability spec has an authored non-placeholder Purpose of at least 50 characters",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-003",
+      "test": "src/lib/openspecSpecsStrict.spec.ts > [SC-003] every requirement body stays within 500 characters and keeps SHALL/MUST",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-004",
+      "test": "src/lib/openspecSpecsStrict.spec.ts > [SC-004] flags a 501-character requirement body and accepts a 500-character one; [SC-004] the CI workflow pin matches the threshold mirror version; [SC-004] installed openspec CLI version matches the expected pinned version when available",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-005",
+      "test": "src/lib/openspecSpecsStrict.spec.ts > [SC-005] every capability keeps at least its baseline scenario count and names",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-006",
+      "test": "src/lib/openspecSpecsStrict.spec.ts > [SC-006] no capability requirement count falls below the baseline inventory",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-007",
+      "test": "src/lib/ciWorkflow.spec.ts > [SC-007] defines an openspec-validate job that runs strict OpenSpec validation",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-008",
+      "test": "src/lib/ciWorkflow.spec.ts > [SC-008] the build job needs lint, test and openspec-validate",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-009",
+      "test": "src/lib/ciWorkflow.spec.ts > [SC-009] the build job has no unconditional guard or continue-on-error",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-010",
+      "test": "src/lib/ciWorkflow.spec.ts > [SC-010] only the build job uploads the dist artifact",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-011",
+      "test": "src/lib/openspecManifest.spec.ts > [SC-011] the repaired entry references matching verify evidence; [SC-011] grandfathered entries are exempt while entries from the cut-off comply",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-012",
+      "test": "src/lib/openspecManifest.spec.ts > [SC-012] the repaired evidence is an immutable snapshot under its archived change folder",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-013",
+      "test": "src/lib/openspecManifest.spec.ts > [SC-013] the repaired change has archived artifacts and delta specs",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-014",
+      "test": "src/lib/openspecManifest.spec.ts > [SC-014] specs_applied matches the archived deltas and states the nginx 404 requirement",
+      "status": "PASS"
+    }
+  ]
+}

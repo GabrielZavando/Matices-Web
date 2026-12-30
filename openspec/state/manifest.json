@@ -177,8 +177,8 @@
       ],
       "verification": {
         "status": "PASS",
-        "timestamp": "2026-11-09T02:46:17Z",
-        "source": "openspec/state/verify-results.json"
+        "timestamp": "2026-12-30T14:55:58Z",
+        "source": "openspec/changes/archive/2026-11-28-nginx-custom-404-coolify/verify-results.json"
       },
       "adversarial": {
         "verdict": "SHIP",

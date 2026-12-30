@@ -10,8 +10,6 @@ La página MUST mostrar un hero centrado con:
   tamaño grande (`text-8xl md:text-9xl`), peso `font-extrabold` y color
   `text-verde-lima` (#98C245)
 - Subtítulo: "Parece que te has desviado del camino."
-- Descripción con tono amigable y orientador: "La página que buscas no está disponible o ha sido movida. Pero no te preocupes, estamos aquí para guiarte de vuelta hacia el crecimiento y el bienestar organizacional."
-- Botón "Volver al Inicio" con icono home (Material Symbols Outlined) y enlace a "/"
 
 #### Scenario: Hero visible en desktop
 - **Given** un usuario accede a una URL inexistente desde un dispositivo desktop
@@ -27,6 +25,18 @@ La página MUST mostrar un hero centrado con:
 - **Given** el token `--font-heading` migrado a Antic
 - **When** se inspecciona el elemento del número "404"
 - **Then** hereda `font-heading` (Antic) y mantiene `text-8xl md:text-9xl font-extrabold text-verde-lima`
+
+### Requirement: Hero copy and recovery CTA
+
+El hero MUST mostrar la descripción amigable "La página que buscas no está
+disponible o ha sido movida. Pero no te preocupes, estamos aquí para guiarte de
+vuelta hacia el crecimiento y el bienestar organizacional." y el botón
+"Volver al Inicio" con icono home (Material Symbols Outlined) enlazando a `/`.
+
+#### Scenario: Descripción y CTA de recuperación visibles
+- **Given** la página 404 renderizada
+- **When** se inspecciona el bloque de descripción y el botón principal
+- **Then** la descripción coincide con el copy aprobado y el botón "Volver al Inicio" enlaza a `/`
 
 ### Requirement: Quick Links Section
 La página MUST mostrar 3 cards de servicios principales dispuestas en grid:

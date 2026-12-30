@@ -1,65 +1,85 @@
 {
   "schema_version": 1,
-  "change": "fix-supply-chain-audit",
-  "ticket_id": "DEPS-AUDIT-002",
+  "change": "repair-openspec-validation-and-ci-gates",
+  "ticket_id": "AUDIT-REMEDIATION-001",
   "status": "PASS",
   "evidence_mode": "executable",
-  "timestamp": "2026-12-31T04:52:13Z",
+  "timestamp": "2026-12-30T15:36:48Z",
   "tasks": {
-    "total": 7,
-    "passed": 7,
+    "total": 13,
+    "passed": 13,
     "failed": 0,
     "untested": 0
   },
   "scenarios": [
     {
       "id": "SC-001",
-      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-001] vite override is at least >=8.3.7",
+      "test": "src/lib/openspecSpecsStrict.spec.ts > [SC-001] the strict validation corpus has zero blocking violations",
       "status": "PASS"
     },
     {
       "id": "SC-002",
-      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-002] cross-spawn override is >=7.1.1 with an explicit <8 upper bound",
+      "test": "src/lib/openspecSpecsStrict.spec.ts > [SC-002] every capability spec has an authored non-placeholder Purpose of at least 50 characters",
       "status": "PASS"
     },
     {
       "id": "SC-003",
-      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-003] ws override is at least >=8.23.0",
+      "test": "src/lib/openspecSpecsStrict.spec.ts > [SC-003] every requirement body stays within 500 characters and keeps SHALL/MUST",
       "status": "PASS"
     },
     {
       "id": "SC-004",
-      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-004] http-cache-semantics override is at least >=4.3.0",
+      "test": "src/lib/openspecSpecsStrict.spec.ts > [SC-004] flags a 501-character requirement body and accepts a 500-character one; [SC-004] the CI workflow pin matches the threshold mirror version; [SC-004] installed openspec CLI version matches the expected pinned version when available",
       "status": "PASS"
     },
     {
       "id": "SC-005",
-      "test": "pnpm audit --audit-level=high -> exit 0 (16 findings: 3 low, 13 moderate; 0 high, 0 critical); SC-005 verified by command execution, not by unit test",
+      "test": "src/lib/openspecSpecsStrict.spec.ts > [SC-005] every capability keeps at least its baseline scenario count and names",
       "status": "PASS"
     },
     {
       "id": "SC-006",
-      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-006] css-select@6 override points at major 7 or higher",
+      "test": "src/lib/openspecSpecsStrict.spec.ts > [SC-006] no capability requirement count falls below the baseline inventory",
       "status": "PASS"
     },
     {
       "id": "SC-007",
-      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-007] domutils advisories are not suppressed in ignoreGhsas",
+      "test": "src/lib/ciWorkflow.spec.ts > [SC-007] defines an openspec-validate job that runs strict OpenSpec validation",
       "status": "PASS"
     },
     {
       "id": "SC-008",
-      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-008] the 13 untouched pre-existing overrides keep their exact values and js-yaml is raised to 4.3.3",
+      "test": "src/lib/ciWorkflow.spec.ts > [SC-008] the build job needs lint, test and openspec-validate",
       "status": "PASS"
     },
     {
       "id": "SC-009",
-      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-009] auditConfig.ignoreGhsas and the Makefile audit gate remain strict",
+      "test": "src/lib/ciWorkflow.spec.ts > [SC-009] the build job has no unconditional guard or continue-on-error",
       "status": "PASS"
     },
     {
       "id": "SC-010",
-      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-010] js-yaml override floor covers GHSA-2xrw-5p2q-h55j without suppression",
+      "test": "src/lib/ciWorkflow.spec.ts > [SC-010] only the build job uploads the dist artifact",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-011",
+      "test": "src/lib/openspecManifest.spec.ts > [SC-011] the repaired entry references matching verify evidence; [SC-011] grandfathered entries are exempt while entries from the cut-off comply",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-012",
+      "test": "src/lib/openspecManifest.spec.ts > [SC-012] the repaired evidence is an immutable snapshot under its archived change folder",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-013",
+      "test": "src/lib/openspecManifest.spec.ts > [SC-013] the repaired change has archived artifacts and delta specs",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-014",
+      "test": "src/lib/openspecManifest.spec.ts > [SC-014] specs_applied matches the archived deltas and states the nginx 404 requirement",
       "status": "PASS"
     }
   ]

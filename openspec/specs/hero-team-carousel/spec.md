@@ -1,7 +1,7 @@
 # hero-team-carousel Specification
 
 ## Purpose
-TBD - created by archiving change hero-team-carousel. Update Purpose after archive.
+Describes the home hero's pure-CSS infinite carousel that alternates the two team photos in the existing portrait mask: it holds each photo for 5 seconds, slides quickly to the next without visible jumps, needs no JavaScript, and falls back to the first photo under reduced motion.
 ## Requirements
 ### Requirement: Hero carousel renders team photos in an infinite loop
 The hero graphic container on the home page (`src/pages/index.astro`) SHALL

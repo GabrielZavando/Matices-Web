@@ -185,6 +185,24 @@
         "timestamp": "2026-11-28T13:03:16Z",
         "source": "openspec/state/adversarial-result.json"
       }
+    },
+    {
+      "change_name": "fix-supply-chain-audit",
+      "ticket_id": "DEPS-AUDIT-002",
+      "archived_at": "2026-12-31T14:25:34Z",
+      "specs_applied": [
+        "supply-chain-overrides"
+      ],
+      "verification": {
+        "status": "PASS",
+        "timestamp": "2026-12-31T04:52:13Z",
+        "source": "openspec/changes/archive/2026-12-31-fix-supply-chain-audit/verify-results.json"
+      },
+      "adversarial": {
+        "verdict": "SHIP",
+        "timestamp": "2026-12-31T04:53:00Z",
+        "source": "openspec/changes/archive/2026-12-31-fix-supply-chain-audit/adversarial-result.json"
+      }
     }
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "change": "fix-supply-chain-audit",
+  "ticket_id": "DEPS-AUDIT-002",
+  "verdict": "SHIP",
+  "confidence": 0.9,
+  "timestamp": "2026-12-31T04:53:00Z",
+  "findings": {
+    "total": 4,
+    "critical": 0,
+    "warnings": 2,
+    "info": 2,
+    "discarded": 0
+  }
+}

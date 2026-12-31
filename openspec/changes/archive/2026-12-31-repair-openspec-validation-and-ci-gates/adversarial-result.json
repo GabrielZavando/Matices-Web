@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "change": "repair-openspec-validation-and-ci-gates",
+  "ticket_id": "AUDIT-REMEDIATION-001",
+  "verdict": "SHIP",
+  "confidence": 0.9,
+  "timestamp": "2026-12-30T15:37:30Z",
+  "findings": {
+    "total": 2,
+    "critical": 0,
+    "warnings": 1,
+    "info": 1,
+    "discarded": 0
+  }
+}

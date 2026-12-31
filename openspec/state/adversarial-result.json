@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "change": "nginx-custom-404-coolify",
-  "ticket_id": "nginx-custom-404-coolify",
+  "change": "fix-supply-chain-audit",
+  "ticket_id": "DEPS-AUDIT-002",
   "verdict": "SHIP",
   "confidence": 0.9,
-  "timestamp": "2026-11-28T13:03:16Z",
+  "timestamp": "2026-12-31T04:53:00Z",
   "findings": {
-    "total": 0,
+    "total": 4,
     "critical": 0,
-    "warnings": 0,
-    "info": 0,
+    "warnings": 2,
+    "info": 2,
     "discarded": 0
   }
 }

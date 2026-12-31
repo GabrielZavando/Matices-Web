@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "change": "fix-supply-chain-audit",
+  "ticket_id": "DEPS-AUDIT-002",
+  "status": "PASS",
+  "evidence_mode": "executable",
+  "timestamp": "2026-12-31T04:52:13Z",
+  "tasks": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "untested": 0
+  },
+  "scenarios": [
+    {
+      "id": "SC-001",
+      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-001] vite override is at least >=8.3.7",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-002",
+      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-002] cross-spawn override is >=7.1.1 with an explicit <8 upper bound",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-003",
+      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-003] ws override is at least >=8.23.0",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-004",
+      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-004] http-cache-semantics override is at least >=4.3.0",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-005",
+      "test": "pnpm audit --audit-level=high -> exit 0 (16 findings: 3 low, 13 moderate; 0 high, 0 critical); SC-005 verified by command execution, not by unit test",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-006",
+      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-006] css-select@6 override points at major 7 or higher",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-007",
+      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-007] domutils advisories are not suppressed in ignoreGhsas",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-008",
+      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-008] the 13 untouched pre-existing overrides keep their exact values and js-yaml is raised to 4.3.3",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-009",
+      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-009] auditConfig.ignoreGhsas and the Makefile audit gate remain strict",
+      "status": "PASS"
+    },
+    {
+      "id": "SC-010",
+      "test": "src/lib/supplyChainOverrides.spec.ts > [SC-010] js-yaml override floor covers GHSA-2xrw-5p2q-h55j without suppression",
+      "status": "PASS"
+    }
+  ]
+}

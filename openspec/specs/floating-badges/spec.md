@@ -1,16 +1,13 @@
 # floating-badges Specification
 
 ## Purpose
-TBD - created by archiving change fix-home-form-cta. Update Purpose after archive.
+Specifies the look and motion of the glassmorphism stat badges overlaid on page imagery: their descriptive paragraphs use legible emphasis, every rendered badge floats gently with `animate-float`, and the motion respects `prefers-reduced-motion` without forcing badges onto pages that do not use them.
 ## Requirements
 ### Requirement: Floating Badge Copy Legibility
+
 Every floating glassmorphism stat badge MUST present its descriptive paragraph
-with improved legibility: font size `text-sm` and weight `font-semibold`,
-while keeping the existing color token (`text-verde-bosque/70`) and leading.
-This applies across every page that renders the pattern: `src/pages/index.astro`,
-`formacion.astro`, `psicologia.astro`, `talento.astro` and `id.astro`. A page
-that renders NO floating stat badge MUST NOT be required to add one: the
-requirement constrains the badges that exist, not their presence per page.
+with improved legibility: `text-sm` and `font-semibold`, while keeping the
+existing color token (`text-verde-bosque/70`) and leading.
 
 #### Scenario: All floating badge paragraphs are emphasized
 - **Given** any page rendering a floating glassmorphism stat badge
@@ -21,6 +18,12 @@ requirement constrains the badges that exist, not their presence per page.
 - **Given** the source files `index.astro`, `formacion.astro`, `psicologia.astro`, `testing.astro`, `talento.astro` and `id.astro`
 - **When** they are searched for the legacy badge paragraph classes `text-xs text-verde-bosque/70 leading-tight`
 - **Then** no occurrence remains
+
+### Requirement: Badges are not added to pages that lack them
+
+The requirement constrains the badges that exist across `src/pages/index.astro`,
+`formacion.astro`, `psicologia.astro`, `talento.astro` and `id.astro`; a page
+that renders NO floating stat badge MUST NOT be required to add one.
 
 #### Scenario: A page without stat badges is compliant
 - **Given** a page that renders no `max-w-[200px]` glassmorphism stat badge

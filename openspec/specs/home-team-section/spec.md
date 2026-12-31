@@ -1,7 +1,7 @@
 # home-team-section Specification
 
 ## Purpose
-TBD - created by archiving change update-team-profiles. Update Purpose after archive.
+Specifies the home `#equipo` team section: four member cards in the client-agreed order, each with a safe and accessible LinkedIn link, the approved literal biography, and an optimized `astro:assets` portrait whose binaries are managed outside the code change, all keeping the section's existing semantics and animation.
 ## Requirements
 ### Requirement: Team cards render in the agreed order
 

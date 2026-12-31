@@ -1,7 +1,7 @@
 # privacy-policy-page Specification
 
 ## Purpose
-TBD - created by archiving change add-privacy-page. Update Purpose after archive.
+Defines the static privacy policy page served at `/privacidad`: it reproduces the client's twelve-section Chilean data-protection policy verbatim, distinguishes required from optional contact-form data, presents ARCO rights with a working contact channel, and uses the site's layout, design tokens and semantic markup without JavaScript.
 ## Requirements
 ### Requirement: Privacy policy renders at /privacidad with the canonical site layout
 The route `/privacidad` SHALL render a static page built from

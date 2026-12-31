@@ -1,7 +1,7 @@
 # seo-metadata Specification
 
 ## Purpose
-TBD - created by archiving change fix-seo-og-image. Update Purpose after archive.
+Ensures social sharing has a valid default Open Graph image: the site ships `/images/og-default.jpg` as a 1200×630 JPEG built with the corporate palette, and the canonical meta tags in `Layout.astro` point to it so shares never resolve to a 404.
 ## Requirements
 ### Requirement: Default Open Graph Image Resolves
 The site MUST provide a valid default Open Graph image at the path referenced by

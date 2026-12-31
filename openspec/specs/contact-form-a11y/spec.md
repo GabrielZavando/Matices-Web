@@ -1,7 +1,7 @@
 # contact-form-a11y Specification
 
 ## Purpose
-TBD - created by archiving change improve-contact-a11y-dry. Update Purpose after archive.
+Ensures the contact form at `/contacto` is accessible and maintainable: radio options stay in the accessibility tree, the feedback modal traps and restores focus and closes with Escape, collapsible sections animate without magic heights, and repeated option groups render from data via reusable card components.
 ## Requirements
 ### Requirement: Screen-Reader Accessible Radio Inputs
 The radio inputs in `src/pages/contacto.astro` MUST be exposed to assistive technology.

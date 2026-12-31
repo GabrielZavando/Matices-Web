@@ -1,7 +1,7 @@
 # home-section-order Specification
 
 ## Purpose
-TBD - created by archiving change restructure-page-content. Update Purpose after archive.
+Locks the section ordering of the home page: the hero is followed immediately by the client logos strip, then services, empathy banner, specialization, team and gallery, so the narrative flow and existing copy and animations of those sections remain stable.
 ## Requirements
 ### Requirement: Client logos section renders directly below the home hero
 The home page (`src/pages/index.astro`) MUST render the client logos section

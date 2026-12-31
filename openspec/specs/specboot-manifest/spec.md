@@ -1,7 +1,7 @@
 # specboot-manifest Specification
 
 ## Purpose
-TBD - created by archiving change upgrade-specboot-framework. Update Purpose after archive.
+Defines the schema and validation expectations for `.specboot.json`, the project's declaration of framework integration: required fields (`frameworkVersion`, existing `services`, known `stack` values) drive validation, Make tooling and linter selection, while optional metadata (`name`, `description`, `extraStandards`, `layers`) is accepted with type rules.
 ## Requirements
 ### Requirement: Required fields in `.specboot.json`
 
@@ -84,18 +84,10 @@ The Matices Web project declares `["node"]` (Astro 6, TypeScript).
 
 ### Requirement: Optional fields `name`, `description`, `extraStandards`, `layers`
 
-The `.specboot.json` file MUST accept the following optional fields and
-each MUST conform to its declared type when present. `name` MUST be a
-string (project name, metadata only). `description` MUST be a string
-(free-text, metadata only). `extraStandards` MUST be an array of paths
-that live under `docs/`. `layers` MUST be an object mapping service
-name to array of layer labels (used by the `plan-change` skill to tag
-tasks and not validated deeply by `validate-specboot.sh` beyond being
-an object).
-
-The Matices Web project does not declare `extraStandards` (the default
-`AGENTS.md` bridge already covers the context) or `layers` (single-layer
-Astro project, layers are managed by folder convention).
+`.specboot.json` MUST accept optional fields conforming to their types: `name`
+(string, metadata only), `description` (string, free-text metadata only),
+`extraStandards` (array of paths under `docs/`), and `layers` (object mapping
+service name to array of layer labels, used by `plan-change`).
 
 #### Scenario: extraStandards with non-docs path is silently ignored
 - **Given** `.specboot.json` declares `"extraStandards": ["README.md"]` (not under `docs/`)
@@ -112,3 +104,15 @@ Astro project, layers are managed by folder convention).
 - **Then** exit code is 0
 - **And** the output reports "layers es un objeto válido."
 
+### Requirement: Matices Web omits optional framework metadata
+
+The Matices Web `.specboot.json` MUST omit `extraStandards` (the default
+`AGENTS.md` bridge already covers the context) and `layers` (single-layer Astro
+project; layers follow folder convention). `validate-specboot.sh` MUST only
+verify that `layers` is an object when present.
+
+#### Scenario: project omits optional metadata fields
+- **Given** the project `.specboot.json` without `extraStandards` or `layers`
+- **When** `bash validate-specboot.sh` is run
+- **Then** exit code is 0
+- **And** absent optional fields are accepted without error

@@ -1,7 +1,7 @@
 # home-scouthem-section Specification
 
 ## Purpose
-TBD - created by archiving change add-scouthem-section. Update Purpose after archive.
+Defines the Scouthem showcase section (copy, mobile-first two-column layout, navy visual panel and semantic reveal markup) that promotes the Scouthem recruitment platform: its content matches the approved mock, its panel reserves space with canonical tokens and eagerly rendered optimized imagery, and the section stays accessible and build-safe.
 ## Requirements
 ### Requirement: Section content matches the approved mock
 
@@ -37,28 +37,11 @@ horizontal overflow at any breakpoint.
   text block on the right
 
 ### Requirement: Navy visual panel reserves space regardless of asset presence
+
 The visual panel MUST use the canonical token `bg-verde-bosque` (no hardcoded
 hex, per `brand-design-system`) with a reserved aspect ratio, and MUST render
-even when `src/assets/scouthem-section.*` is absent, without breaking
-`npm run build`. The asset is resolved via
-`import.meta.glob('../../assets/scouthem-section.*', { eager: true })` (from
-`src/components/ui/`, resolving to `src/assets/`): when a
-match exists the image is served with `<Image>` from `astro:assets` (explicit
-`width`/`height`/`format`/`loading="eager"`/`sizes` and a descriptive `alt`,
-never a native `<img>`); an unprocessable asset MUST fail the build with a
-clear `astro:assets` error instead of publishing broken markup.
-
-**Reason**: The showcase is no longer the second section of the home page: it
-is the FIRST section of the testing page (`/testing`), so its panel image is the
-Largest Contentful Paint (LCP) candidate of that page. Lazy loading it delays
-the LCP element, so the image MUST be requested eagerly. `loading="eager"` does
-not apply to the asset glob resolution (`{ eager: true }`), which already
-resolved the asset at build time.
-
-**Migration**: The `loading` attribute of the panel image changes from `lazy` to
-`eager`; every other attribute (`width`, `height`, `format`, `sizes`, `alt`) and
-the reserved aspect ratio remain unchanged. The contract test
-(`src/lib/testingScouthemSection.spec.ts`) asserts the new value.
+even when `src/assets/scouthem-section.*` is absent without breaking
+`npm run build`.
 
 #### Scenario: panel reserved with canonical token, build stays green
 - **Given** the section renders whether or not the asset
@@ -68,6 +51,15 @@ the reserved aspect ratio remain unchanged. The contract test
   ratio
 - **And** the build completes without errors
 
+### Requirement: Panel image is served eagerly from the delivered asset
+
+When a matching asset exists, resolved via
+`import.meta.glob('../../assets/scouthem-section.*', { eager: true })` from
+`src/components/ui/`, the panel MUST serve it via `<Image>` from `astro:assets`
+with explicit `width`, `height`, `format`, `loading="eager"`, `sizes` and a
+descriptive `alt` — never a native `<img>`. Because the showcase is the first
+section of `/testing`, its image is the LCP candidate and MUST be loaded eagerly.
+
 #### Scenario: image served optimized from the delivered asset
 - **Given** the asset exists
 - **When** the section HTML is inspected
@@ -75,6 +67,14 @@ the reserved aspect ratio remain unchanged. The contract test
   `width`, `height`, `format`, `loading="eager"` and `sizes`, plus a
   descriptive `alt`
 - **And** the panel keeps its aspect ratio without layout shift
+
+### Requirement: Unprocessable asset fails the build early
+
+An asset that cannot be processed by `astro:assets` MUST fail `npm run build`
+with a clear `astro:assets` error instead of publishing broken markup. The
+`loading` attribute changed from `lazy` to `eager`; every other attribute and
+the reserved aspect ratio remain unchanged, and
+`src/lib/testingScouthemSection.spec.ts` asserts the new value.
 
 #### Scenario: unprocessable asset fails the build early
 - **Given** the asset exists but cannot be processed by `astro:assets`

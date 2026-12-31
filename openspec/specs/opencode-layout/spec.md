@@ -1,19 +1,14 @@
 # opencode-layout Specification
 
 ## Purpose
-TBD - created by archiving change upgrade-specboot-framework. Update Purpose after archive.
+Describes the OpenCode workspace layout: agents and commands live as Markdown files with validated frontmatter under `.opencode/`, `opencode.json` holds only global settings with the provider API key interpolated from the environment, and every skill folder is registered in `AGENTS.md` and enforced by `check-refs.sh`.
 ## Requirements
 ### Requirement: Agents live under `.opencode/agents/*.md` with frontmatter
 
 Every agent the project exposes to OpenCode MUST be a single Markdown file
-under `.opencode/agents/` with YAML frontmatter declaring `description`,
-`mode` (primary or subagent), and `permission`. The body MUST be a
-`{file:ai-specs/agents/<name>.md}` include that resolves to an existing
-file.
-
-Agents in this project (canonical list, version-locked to Specboot v0.11.1):
-`sdd-plan`, `build`, `backend`, `frontend`, `reviewer`, `verify`, `archive`,
-`commit`, `sync-specs`. The former `plan.md` is renamed to `sdd-plan.md`.
+under `.opencode/agents/` with YAML frontmatter declaring `description`, `mode`
+(primary or subagent), and `permission`. Its body MUST be exactly one
+`{file:ai-specs/agents/<name>.md}` include resolving to an existing file.
 
 #### Scenario: each agent file has the required frontmatter
 - **Given** the project's `.opencode/agents/` directory
@@ -21,17 +16,23 @@ Agents in this project (canonical list, version-locked to Specboot v0.11.1):
 - **Then** the file begins with `---` and contains the keys `description`, `mode`, `permission`
 - **And** the body contains exactly one `{file:...}` reference that resolves to an existing file
 
-#### Scenario: the sdd-plan agent replaces plan
-- **Given** the project upgraded to Specboot v0.11.1
-- **When** `.opencode/agents/` is listed
-- **Then** `sdd-plan.md` exists and `plan.md` does not
-- **And** `{file:ai-specs/agents/plan-agent.md}` resolves
-
 #### Scenario: agent file with a broken include is rejected by check-refs.sh
 - **Given** `.opencode/agents/sdd-plan.md` contains `{file:ai-specs/agents/nonexistent.md}`
 - **When** `bash check-refs.sh` is run
 - **Then** exit code is 1
 - **And** the output reports "Referencia rota"
+
+### Requirement: Canonical agent list after the sdd-plan rename
+
+The canonical agent list MUST be version-locked to Specboot v0.11.1:
+`sdd-plan`, `build`, `backend`, `frontend`, `reviewer`, `verify`, `archive`,
+`commit`, `sync-specs`. The former `plan.md` MUST be renamed to `sdd-plan.md`.
+
+#### Scenario: the sdd-plan agent replaces plan
+- **Given** the project upgraded to Specboot v0.11.1
+- **When** `.opencode/agents/` is listed
+- **Then** `sdd-plan.md` exists and `plan.md` does not
+- **And** `{file:ai-specs/agents/plan-agent.md}` resolves
 
 ### Requirement: Commands live under `.opencode/commands/*.md` with frontmatter
 
@@ -58,14 +59,10 @@ v0.11.1): `plan-change`, `apply`, `verify`, `archive`, `commit`, `deploy`,
 ### Requirement: `opencode.json` contains only global settings
 
 The `opencode.json` file MUST NOT contain `agent` or `command` keys. It MUST
-contain: `$schema`, `autoupdate`, `provider` (OmniRoute vía
-`{env:OMNIROUTE_API_KEY}` — FW-ENV), `instructions[]` (always including
-`docs/base-standards.md` and `AGENTS.md`), and `permission` (global
-edit/bash/webfetch rules, expanded in v0.11.1 with `bash scripts/*`,
-`bash specboot.sh *`, `node *`, `mkdir *`, `date *`, `python3 *`, etc.).
-
-The API key MUST NOT be committed as a literal; it is resolved from the
-`OMNIROUTE_API_KEY` environment variable at OpenCode startup.
+contain `$schema`, `autoupdate`, `provider` (OmniRoute), `instructions[]`
+always including `docs/base-standards.md` and `AGENTS.md`, and `permission`
+(global edit/bash/webfetch rules, including `scripts/*`, `specboot.sh *`,
+`node *`, `mkdir *`, `date *` and `python3 *` allowances).
 
 #### Scenario: opencode.json is valid JSON without agent or command keys
 - **Given** the project's `opencode.json`
@@ -73,16 +70,22 @@ The API key MUST NOT be committed as a literal; it is resolved from the
 - **Then** exit code is 0
 - **And** `j.agent` and `j.command` are absent
 
+#### Scenario: opencode.json instructions always include base docs
+- **Given** the project's `opencode.json`
+- **When** its `instructions` array is inspected
+- **Then** it contains `docs/base-standards.md` and `AGENTS.md`
+
+### Requirement: Provider API key is environment-interpolated
+
+`provider.omniroute.options.apiKey` MUST use `{env:OMNIROUTE_API_KEY}` and MUST
+NOT be a literal key committed to the repository; it is resolved from the
+`OMNIROUTE_API_KEY` environment variable at OpenCode startup.
+
 #### Scenario: provider apiKey uses env interpolation
 - **Given** the project's `opencode.json`
 - **When** `provider.omniroute.options.apiKey` is inspected
 - **Then** its value is `"{env:OMNIROUTE_API_KEY}"`
 - **And** no literal key `sk-…` appears in the file
-
-#### Scenario: opencode.json instructions always include base docs
-- **Given** the project's `opencode.json`
-- **When** its `instructions` array is inspected
-- **Then** it contains `docs/base-standards.md` and `AGENTS.md`
 
 ### Requirement: Skill folder names are registered in AGENTS.md
 

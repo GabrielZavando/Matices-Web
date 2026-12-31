@@ -1,20 +1,14 @@
 # deployment-config Specification
 
 ## Purpose
-TBD - created by archiving change add-dockerfile. Update Purpose after archive.
+Defines how Matices Web is packaged and served on Coolify: a two-stage Dockerfile builds the static Astro site and serves it from nginx on port 80, authenticates the private Specboot package via a build secret without leaking it, serves the custom 404 page on unknown routes, and keeps the build context minimal via `.dockerignore`.
 ## Requirements
 ### Requirement: Multistage Dockerfile builds a static image served by nginx
 
 The project MUST provide a root-level `Dockerfile` with exactly two stages:
-
-- **`builder`** (`node:22-alpine AS builder`): installs `pnpm@10` globally
-  (`npm install -g pnpm@10`), receives `NODE_AUTH_TOKEN` as a build secret
-  (`ARG`), copies `.npmrc`, `package.json` and `pnpm-lock.yaml`, restores
-  dependencies with `pnpm install --frozen-lockfile`, copies the rest of the
-  build context (`COPY . .`) and runs `pnpm run build`.
-- **`runner`** (`nginx:alpine AS runner`): copies `/app/dist` to
-  `/usr/share/nginx/html`, exposes port 80 (`EXPOSE 80`) and runs nginx in the
-  foreground (`CMD ["nginx", "-g", "daemon off;"]`), suitable for Coolify.
+`builder` (`node:22-alpine AS builder`) and `runner` (`nginx:alpine AS runner`).
+The `runner` MUST copy `/app/dist` to `/usr/share/nginx/html`, expose port 80
+(`EXPOSE 80`) and run nginx in the foreground (`CMD ["nginx", "-g", "daemon off;"]`), suitable for Coolify.
 
 #### Scenario: imagen funcional desde el repo (happy path)
 - **Given** el repositorio contiene `Dockerfile`, `.dockerignore`, `.npmrc`,
@@ -33,6 +27,13 @@ The project MUST provide a root-level `Dockerfile` with exactly two stages:
   responde 200 con el HTML del sitio
 - **And** nginx corre en primer plano (`daemon off;`)
 
+### Requirement: Builder stage builds static output with locked dependencies
+
+The `builder` stage MUST install `pnpm@10` globally (`npm install -g pnpm@10`),
+receive `NODE_AUTH_TOKEN` as a build secret (`ARG`), copy `.npmrc`,
+`package.json` and `pnpm-lock.yaml`, run `pnpm install --frozen-lockfile`, then
+`COPY . .` and run `pnpm run build`.
+
 #### Scenario: build falla sin NODE_AUTH_TOKEN
 - **Given** el secret `NODE_AUTH_TOKEN` no está configurado en el entorno de build
 - **When** `docker build .` se ejecuta sin el secret
@@ -42,27 +43,32 @@ The project MUST provide a root-level `Dockerfile` with exactly two stages:
 
 ### Requirement: Nginx sirve la página 404 personalizada en rutas inexistentes
 
-La imagen final basada en `nginx:alpine` MUST servir `/404.html` cuando el navegador solicite una ruta inexistente, en lugar de la página genérica `404 Not Found` de nginx.
-
-- `nginx/default.conf` MUST declarar `error_page 404 /404.html;` y `try_files $uri $uri/ =404;` en el bloque `server`.
-- `Dockerfile` (etapa `runner`) MUST copiar `nginx/default.conf` a `/etc/nginx/conf.d/default.conf`.
-- `Dockerfile` (etapa `runner`) MUST ejecutar `nginx -t` para validar la configuración durante el build.
-- `dist/.htaccess` NO tiene efecto en nginx/Coolify: solo aplica a Apache/LiteSpeed (Hostinger).
+La imagen final basada en `nginx:alpine` MUST servir `/404.html` cuando el
+navegador solicite una ruta inexistente, en lugar de la página genérica
+`404 Not Found` de nginx. `nginx/default.conf` MUST declarar
+`error_page 404 /404.html;` y `try_files $uri $uri/ =404;` en el bloque `server`.
 
 #### Scenario: ruta inexistente devuelve la página 404 personalizada
 - **Given** la imagen final contiene `dist/` en `/usr/share/nginx/html` y `nginx/default.conf` instalado
 - **When** un usuario accede a `/ruta-inexistente`
 - **Then** nginx responde con estado HTTP 404 y el cuerpo de `/404.html`
 
-#### Scenario: configuración de nginx válida en el build
-- **Given** el Dockerfile de la etapa `runner` copia `nginx/default.conf`
-- **When** `docker build` ejecuta `nginx -t`
-- **Then** la validación de configuración de nginx completa con éxito
-
 #### Scenario: rutas existentes no afectadas por el 404 personalizado
 - **Given** el `try_files` de nginx está configurado
 - **When** un usuario accede a `/psicologia`, `/contacto` u otra ruta válida
 - **Then** el servidor entrega la página correspondiente sin interferencia (HTTP 200)
+
+### Requirement: Dockerfile instala y valida la configuración de nginx
+
+El `Dockerfile` (etapa `runner`) MUST copiar `nginx/default.conf` a
+`/etc/nginx/conf.d/default.conf` y ejecutar `nginx -t` para validar la
+configuración durante el build. `dist/.htaccess` NO tiene efecto en
+nginx/Coolify: solo aplica a Apache/LiteSpeed (Hostinger).
+
+#### Scenario: configuración de nginx válida en el build
+- **Given** el Dockerfile de la etapa `runner` copia `nginx/default.conf`
+- **When** `docker build` ejecuta `nginx -t`
+- **Then** la validación de configuración de nginx completa con éxito
 
 ### Requirement: GitHub Packages auth via NODE_AUTH_TOKEN build secret
 

@@ -1,7 +1,7 @@
 # footer-cta Specification
 
 ## Purpose
-TBD - created by archiving change fix-home-form-cta. Update Purpose after archive.
+Defines the fourth column of the global footer: a diagnostic offer with a clear heading and a WhatsApp CTA that opens in a safe new tab with a prefilled message, while avoiding the animated underline utility on the button.
 ## Requirements
 ### Requirement: Footer Diagnostic CTA Section
 The fourth footer column of the global `Footer.astro` component MUST present
